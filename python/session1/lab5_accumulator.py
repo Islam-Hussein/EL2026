@@ -3,6 +3,13 @@
 
 def compute(number):
     """write your soulution Here Sum 1 … n — Compute and display the running total."""
+    sum = 0 
+    i = 1
+    while i <= number:
+        sum += i
+        i +=1
+    #print(sum)
+    return sum
 
 
 if __name__ == "__main__":
