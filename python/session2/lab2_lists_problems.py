@@ -1,5 +1,5 @@
 """List Problems - Testing student capability with list operations."""
-
+import sys
 
 def find_max_min(numbers):
     """Find the maximum and minimum values in a list of numbers.
@@ -9,9 +9,19 @@ def find_max_min(numbers):
 
     Returns:
         tuple: (max_value, min_value)
-    """
+    """    
     # Write your solution here
-
+    max,min = -sys.maxsize, sys.maxsize
+    for cnt in numbers:
+        if(cnt > max):
+            max = cnt
+        if(cnt < min):
+            min = cnt
+        
+    result = (max,min)
+    print(result)
+    return result
+        
 
 def reverse_list(items):
     """Reverse a list without using built-in reverse() method.
@@ -23,7 +33,8 @@ def reverse_list(items):
         list: Reversed list
     """
     # Write your solution here
-
+    result = items[::-1]
+    return result
 
 def list_statistics(numbers):
     """Calculate basic statistics for a list of numbers.
@@ -35,7 +46,13 @@ def list_statistics(numbers):
         dict: Dictionary with sum, average, count
     """
     # Write your solution here
-
+    sum,count = 0,0
+    for cnt in numbers:
+        sum += cnt
+        count += 1 
+    avg = sum / count
+    dict = {"sum": sum, "average": avg, "count": count}
+    return dict
 
 def flatten_nested_list(nested_list):
     """Flatten a nested list structure.
@@ -47,6 +64,13 @@ def flatten_nested_list(nested_list):
         list: Flattened list
     """
     # Write your solution here
+    result = []
+    for list in nested_list:
+        for item in list:
+            result.append(item)
+    
+    return result
+
 
 
 if __name__ == "__main__":
