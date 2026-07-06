@@ -5,6 +5,12 @@ bool isVowel(char letter) {
   // write your solution here...
   // Hint: Check if the letter is 'a', 'e', 'i', 'o', 'u' (both uppercase and
   // lowercase)
+  char vowel_list[] {'a', 'A', 'e', 'E', 'i', 'I', 'o', 'O', 'u', 'U' };
+  for(const char &it: vowel_list)
+  {
+    if (letter == it)
+    {return true;}
+  }
   return false;
 }
 
