@@ -1,4 +1,5 @@
 """Tuple Problems - Testing student capability with tuple operations."""
+import sys
 
 
 def tuple_operations(tuple1, tuple2):
@@ -12,6 +13,12 @@ def tuple_operations(tuple1, tuple2):
         dict: Dictionary with concatenation, repetition,
     """
     # Write your solution here
+    concatenation = tuple1 + tuple2
+    repetition = tuple1 * 2
+
+    result = {'concatenation': concatenation,'repetition': repetition}
+    return result
+
 
 
 def find_tuple_stats(numbers_tuple):
@@ -24,6 +31,20 @@ def find_tuple_stats(numbers_tuple):
         tuple: (sum, max, min, length)
     """
     # Write your solution here
+    sum = 0 
+    max = -sys.maxsize
+    min = sys.maxsize
+    length = 0 
+    for number in numbers_tuple:
+        if(number > max):
+            max = number
+        if(number < min):
+            min = number
+        sum += number
+        length += 1
+    result = (sum,max,min,length)
+    return result
+    
 
 
 def count_elements_in_tuple(data_tuple, element):
@@ -37,6 +58,12 @@ def count_elements_in_tuple(data_tuple, element):
         int: Number of occurrences
     """
     # Write your solution here
+    occurrences = 0 
+    for number in data_tuple:
+        if(number == element):
+            occurrences += 1
+
+    return occurrences
 
 
 def tuple_indexing_slicing(data_tuple):
@@ -49,6 +76,12 @@ def tuple_indexing_slicing(data_tuple):
         dict: Dictionary with various slicing results
     """
     # Write your solution here
+    result = {}
+    for number in data_tuple:
+        result[str(number)] = number
+    result["first_element"]= result[str(data_tuple[0])]
+    result["last_element"]= result[str(data_tuple[-1])]
+    return result
 
 
 if __name__ == "__main__":

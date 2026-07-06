@@ -3,6 +3,14 @@
 
 def count(lst):
     """Write your solution here. Don't forget to return the result at the end...."""
+    count = 0
+    for num in lst: 
+        if(num == 4):
+            count += 1
+    return count    
+    
+        
+
 
 
 if __name__ == "__main__":
