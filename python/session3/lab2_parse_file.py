@@ -1,6 +1,7 @@
 """File Parsing Problems - Testing student capability with file parsing and text processing."""
 
 import os
+import re
 
 
 def parse_config_file(file_path):
@@ -17,7 +18,20 @@ def parse_config_file(file_path):
     pattern = r'^([A-Z_][A-Z0-9_:${}]*)\s*=\s*"([^"]*(?:\\[\s\S]*?)*)"'
 
     """
+    file = open(file_path, mode = 'r', encoding = 'utf-8-sig')
 
+    lines = file.readlines()
+    file.close()
+
+    mydict = {'SUMMARY': "", 'LICENSE': "", "SRC_URI":"", r'RDEPENDS:${PN}':"", 'S':""}
+    for line in lines:
+        parts  = line.split('=', 1)
+        if len(parts) != 2:
+            continue
+        key, value = (p.strip() for p in parts)
+        if key in mydict:
+            mydict[key] = value.strip('"')
+    return mydict
 
 if __name__ == "__main__":
     # Get the path to the template_data.txt file

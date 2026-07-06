@@ -12,6 +12,15 @@ def dictionary_operations(dict1, dict2):
         dict: Dictionary with merged, common_keys, and unique_keys
     """
     # Write your solution here
+    result = {"merged": {}, 'common_keys': {}, 'unique_keys' :{} }
+    result['merged'] = dict1.copy()
+    for key in dict2.keys():
+        result['merged'].update({key: dict2[key]})
+    
+    result['common_keys'] = set(dict1.keys()).intersection(set(dict2.keys()))
+    result['unique_keys'] = set(dict1.keys()).symmetric_difference(set(dict2.keys()))
+
+    return result
 
 
 def count_word_frequency(text):
@@ -24,7 +33,15 @@ def count_word_frequency(text):
         dict: Dictionary with word frequencies
     """
     # Write your solution here
-
+    words = text.split(' ')
+    print(words)
+    result = {}
+    for word in words:
+        if word not in result.keys():
+            result[word] = 1
+        else:
+            result[word] += 1
+    return result
 
 def dictionary_filtering(students_grades):
     """Filter students based on their grades.
@@ -36,6 +53,13 @@ def dictionary_filtering(students_grades):
         dict: Dictionary with students who have grades >= 70
     """
     # Write your solution here
+    result = {}
+    for student in students_grades.keys():
+        if students_grades[student] >= 70:
+            result[student] = students_grades[student]
+
+    return result
+
 
 
 def nested_dictionary_access(nested_dict, keys_path):
@@ -48,7 +72,12 @@ def nested_dictionary_access(nested_dict, keys_path):
     Returns:
         any: Value at the specified path, or None if path doesn't exist
     """
-    # Write your solution here
+    current = nested_dict
+    for key in keys_path:
+        if not isinstance(current, dict) or key not in current:
+            return None
+        current = current[key]
+    return current
 
 
 if __name__ == "__main__":
