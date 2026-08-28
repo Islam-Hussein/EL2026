@@ -5,6 +5,11 @@ int searchInArray(int arr[], int size, int target) {
   // write your solution here...
   // Hint: Iterate through the array and compare each element with target
   // Hint: Return the index if found, return -1 if not found
+  for(int cnt = 0 ; cnt < size ; cnt++)
+  {
+    if(arr[cnt] == target)
+    {return cnt;}
+  }
   return -1;
 }
 
@@ -12,7 +17,6 @@ int main() {
   std::cout << "==============================================\n";
   std::cout << "       ARRAY SEARCH FUNCTION\n";
   std::cout << "==============================================\n\n";
-
   // Test the searchInArray function
   // Test basic search cases
   {
