@@ -8,6 +8,20 @@ void findEvenOdd(int arr[], int size, int even[], int odd[], int* evenCount, int
   // Hint: Update evenCount and oddCount accordingly
   *evenCount = 0;
   *oddCount = 0;
+
+  for(int cnt=0 ; cnt < size ; cnt++)
+  {
+    if(arr[cnt] % 2 != 0)
+    {
+      odd[*oddCount] = arr[cnt];
+      (*oddCount)++;
+    }
+    if(arr[cnt] % 2 == 0)
+    {
+      even[*evenCount] = arr[cnt];
+      (*evenCount)++;
+    }
+  }
 }
 
 int main() {
