@@ -5,7 +5,11 @@
 bool isRightTriangle(int a, int b, int c) {
   // write your solution here...
   // Hint: Use Pythagorean theorem: a² + b² = c² (where c is the largest side)
-  return 0;
+  bool result = false;
+  if((a*a) + (b*b) == (c*c) || (c*c) + (b*b) == (a*a) || (a*a) + (c*c) == (b*b)){
+    result = true;}
+
+  return result;
 }
 
 int main() {
