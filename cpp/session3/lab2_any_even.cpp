@@ -5,6 +5,11 @@
 bool anyEven(int arr[], int size) {
   // Professional C++ solution using std::any_of with lambda
   // using std::any_of
+  if(std::any_of(arr, arr+size, [](int i){return i%2 == 0 ;} ))
+  {
+    return true;
+  }
+  return false;
   return false;
 }
 
