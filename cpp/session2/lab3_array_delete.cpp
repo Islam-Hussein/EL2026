@@ -6,6 +6,18 @@ int deleteFromArray(int arr[], int size, int target) {
   // Hint: Find the target element and shift all elements after it to the left
   // Hint: Return the new size of the array after deletion
   // Hint: If target not found, return original size
+  for(int cnt=0 ; cnt < size; cnt++)
+  {
+    if(arr[cnt] == target)
+    {
+      for(int k = cnt; k < size -1; k++)
+      {
+        arr[k] = arr[k+1];
+      }
+      size--;
+      break;
+    }
+  }
   return size;
 }
 
