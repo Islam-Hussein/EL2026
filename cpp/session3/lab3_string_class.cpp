@@ -12,30 +12,65 @@ private:
 public:
   // Default constructor
   // write your solution here...
-  MyString() {}
+  MyString() {length = 0; string_data = nullptr;}
 
-  MyString(const char *str) {}
+  MyString(const char *str)
+  {
+    if (str == nullptr) {
+      length = 0;
+      string_data = nullptr;
+    } else {
+      length = strlen(str);
+      string_data = new char[length + 1];
+      std::strcpy(string_data, str);
+    }
+  }
 
   // Destructor
-  ~MyString() = default;
+  ~MyString()
+  {delete[] string_data;}
 
   // Getters
-  size_t getLength() const { return 0; }
-  const char *getString() const { return ""; }
+  size_t getLength() const { return length; }
+  const char *getString() const 
+  {
+    return string_data ? string_data : ""; 
+  }
 
   // Indexing operator (const version)
   // uncomment and write your solution
-  //   const char &operator[](size_t index) const { }
+  const char &operator[](size_t index) const
+  {
+    return string_data[index];
+  }
 
   // Indexing operator (non-const version)
   // uncomment and write your solution
-  //   char &operator[](size_t index) {  }
-
+  char &operator[](size_t index)
+  {
+    return string_data[index];
+  }
   // Equality operator
-  bool operator==(const MyString &other) const { return false; }
+  bool operator==(const MyString &other) const
+  {
+    if (other.length != this->length)
+    {return false;}
+    else
+    {
+      return strcmp(other.getString(), this->string_data) == 0;
+    }
+  }
 
   // Inequality operator
-  bool operator!=(const MyString &other) const { return false; }
+  bool operator!=(const MyString &other) const
+  {
+    if (other.length != this->length)
+    {return true;}
+    else
+    {
+      return strcmp(other.getString(), this->string_data) != 0;
+    } 
+  }
 };
 
 int main() {
